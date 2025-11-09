@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html xmlns="https://jakarta.ee/xml/ns/jakartaee"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>EduManage - Admission Portal</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+</h:head>
+<h:body>
+
+    <div style="width: 80%; margin: 20px auto; padding: 30px; border: 1px solid #333; text-align: center;">
+        <h1 style="font-size: 2.5em; margin-bottom: 10px;">Student Admission Portal</h1>
+        <h:form>
+            <div style="padding: 10px;">
+                <h:commandLink action="#{studentBean.prepareRegistration}" style="margin-right: 20px; font-size: 1.1em;">
+                    New Admission
+                </h:commandLink>
+                <h:commandLink action="dashboard" style="font-size: 1.1em;">
+                    View Dashboard
+                </h:commandLink>
+            </div>
+        </h:form>
+    </div>
+
+</h:body>
+</html>

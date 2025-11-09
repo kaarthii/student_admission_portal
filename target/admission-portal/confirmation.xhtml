@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns="https://jakarta.ee/xml/ns/jakartaee"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Registration Successful</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+</h:head> <h:body>
+    <div style="width: 500px; margin: 100px auto; padding: 30px; border: 1px solid #333; text-align: center;">
+
+        <h2 style="margin-top: 0;">Success!</h2>
+        <h3 style="margin-bottom: 15px;">Application Submitted Successfully</h3>
+
+        <ul style="list-style-type: none; padding: 0; margin-bottom: 30px; text-align: left; border: 1px solid #ccc;">
+            <li style="padding: 10px; border-bottom: 1px solid #ccc;">
+                <strong>Full Name:</strong>
+                <span style="float: right;">#{studentBean.currentStudent.firstName} #{studentBean.currentStudent.lastName}</span>
+            </li>
+            <li style="padding: 10px; border-bottom: 1px solid #ccc;">
+                <strong>Email:</strong>
+                <span style="float: right;">#{studentBean.currentStudent.email}</span>
+            </li>
+            <li style="padding: 10px;">
+                <strong>Course:</strong>
+                <span style="float: right;">#{studentBean.currentStudent.course}</span>
+            </li>
+        </ul>
+
+        <h:form>
+            <div>
+                <h:commandButton value="Go to Dashboard" action="dashboard" style="padding: 8px 12px; margin-right: 15px;" />
+                <h:link outcome="welcome">Back to Home</h:link>
+            </div>
+        </h:form>
+    </div>
+</h:body>
+</html>

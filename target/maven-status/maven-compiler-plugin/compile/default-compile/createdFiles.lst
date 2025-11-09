@@ -1,0 +1,4 @@
+com\edumanage\util\HibernateUtil.class
+com\edumanage\dao\StudentDAO.class
+com\edumanage\model\Student.class
+com\edumanage\bean\StudentBean.class

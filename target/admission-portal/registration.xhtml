@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html xmlns="https://jakarta.ee/xml/ns/jakartaee"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core"
+      xmlns:a="https://jakarta.ee/xml/ns/jakartaee">
+<h:head>
+    <title>Student Registration</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <style>
+        /* Basic styling for form layout */
+        .form-row { margin-bottom: 15px; }
+        .form-row label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-row input,
+        .form-row select {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box; /* Ensures padding doesn't affect width */
+        }
+        /* Default JSF error message style */
+        .error-msg {
+            font-size: 0.9em;
+            margin-top: 3px;
+        }
+    </style>
+</h:head>
+<h:body>
+    <div style="padding: 10px 20px; border-bottom: 1px solid #ccc;">
+        <div style="float: right;">
+            <h:link outcome="welcome">Home</h:link>
+        </div>
+    </div>
+
+    <div style="width: 600px; margin: 30px auto; padding: 30px; border: 1px solid #333;">
+        <div style="text-align: center;">
+            <h2 style="margin-bottom: 10px;">Student Application Form</h2>
+        </div>
+
+        <h:form id="regForm">
+            <h:inputHidden value="#{studentBean.currentStudent.id}" />
+
+            <div class="form-row">
+                <label for="regForm:fname">First Name *</label>
+                <h:inputText id="fname" value="#{studentBean.currentStudent.firstName}" required="true"
+                             requiredMessage="First name is required" />
+                <h:message for="fname" styleClass="error-msg" />
+            </div>
+
+            <div class="form-row">
+                <label for="regForm:lname">Last Name *</label>
+                <h:inputText id="lname" value="#{studentBean.currentStudent.lastName}" required="true"
+                             requiredMessage="Last name is required" />
+                <h:message for="lname" styleClass="error-msg" />
+            </div>
+
+            <div class="form-row">
+                <label for="regForm:email">Email Address *</label>
+                <h:inputText id="email" value="#{studentBean.currentStudent.email}" required="true"
+                             requiredMessage="Email is required">
+                    <f:validateRegex pattern="^[\w-\.]+@([\w-]+\.)+[\w-]{2,4}$" />
+                </h:inputText>
+                <h:message for="email" styleClass="error-msg" />
+            </div>
+
+            <div class="form-row">
+                <label for="regForm:phone">Phone Number *</label>
+                <h:inputText id="phone" value="#{studentBean.currentStudent.phone}" required="true"
+                             requiredMessage="Phone is required" />
+                 <h:message for="phone" styleClass="error-msg" />
+            </div>
+
+            <div class="form-row">
+                <label for="regForm:age">Age * (16-100)</label>
+                <h:inputText id="age" value="#{studentBean.currentStudent.age}" required="true">
+                    <f:validateLongRange minimum="16" maximum="100" />
+                </h:inputText>
+                <h:message for="age" styleClass="error-msg" />
+            </div>
+
+            <div class="form-row">
+                <label for="regForm:course">Desired Course</label>
+                <h:selectOneMenu id="course" value="#{studentBean.currentStudent.course}">
+                    <f:selectItem itemLabel="Choose a course..." noSelectionOption="true" />
+                    <f:selectItem itemValue="Computer Science" itemLabel="Computer Science" />
+                    <f:selectItem itemValue="Mathematics" itemLabel="Mathematics" />
+                    <f:selectItem itemValue="English Literature" itemLabel="English Literature" />
+                    <f:selectItem itemValue="Business Administration" itemLabel="Business Administration" />
+                </h:selectOneMenu>
+            </div>
+
+            <div style="margin-top: 25px;">
+                <h:commandButton value="Submit Application" action="#{studentBean.registerStudent}" style="padding: 10px 15px; font-size: 1.1em;" />
+                <br />
+                <h:link outcome="dashboard" style="display: inline-block; margin-top: 15px;">Cancel</h:link>
+            </div>
+        </h:form>
+    </div>
+</h:body>
+</html>

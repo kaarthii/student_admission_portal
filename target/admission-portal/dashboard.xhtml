@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html xmlns="https://jakarta.ee/xml/ns/jakartaee"
+      xmlns:h="jakarta.faces.html"
+      xmlns:f="jakarta.faces.core">
+<h:head>
+    <title>Admin Dashboard</title>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+</h:head>
+<h:body>
+    <div style="padding: 10px 20px; border-bottom: 1px solid #ccc;">
+        <span style="font-size: 1.5em; font-weight: bold;">Admin Portal</span>
+        <div style="float: right;">
+            <span style="margin-right: 20px;">Administrator</span>
+            <h:link outcome="welcome">Logout</h:link>
+        </div>
+    </div>
+
+    <div style="width: 90%; margin: 20px auto;">
+        <div style="overflow: auto; margin-bottom: 15px;"> <div style="float: left;">
+                <h2 style="margin-bottom: 5px;">Student Dashboard</h2>
+            </div>
+            <div style="float: right; margin-top: 20px;">
+                <h:form>
+                    <h:commandLink action="#{studentBean.prepareRegistration}">
+                        Add New Student
+                    </h:commandLink>
+                </h:form>
+            </div>
+        </div>
+
+        <div>
+            <h:form id="dashForm">
+                <h:dataTable value="#{studentBean.studentList}" var="stu"
+                             border="1" rules="all" cellpadding="5" style="width: 100%; border-collapse: collapse;">
+                    <h:column>
+                        <f:facet name="header">ID</f:facet>
+                        ##{stu.id}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Student Name</f:facet>
+                        <div style="font-weight: bold;">#{stu.firstName} #{stu.lastName}</div>
+                        <div>Age: #{stu.age}</div>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Contact Info</f:facet>
+                        <div>#{stu.email}</div>
+                        <div>#{stu.phone}</div>
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Course</f:facet>
+                        #{stu.course}
+                    </h:column>
+                    <h:column>
+                        <f:facet name="header">Actions</f:facet>
+                        <div style="text-align: left;">
+                            <h:commandLink action="#{studentBean.editStudent(stu)}" title="Edit" style="margin-right: 15px;">
+                                Edit
+                            </h:commandLink>
+                            <h:commandLink action="#{studentBean.deleteStudent(stu.id)}" title="Delete"
+                                           onclick="return confirm('Are you sure you want to delete this record?');">
+                                Delete
+                            </h:commandLink>
+                        </div>
+                    </h:column>
+                </h:dataTable>
+                
+                <h:panelGroup rendered="#{empty studentBean.studentList}" layout="block" style="padding: 40px; text-align: center; border: 1px solid #ccc; margin-top: 10px;">
+                    <p>No student records found. Click "Add New Student" to get started.</p>
+                </h:panelGroup>
+            </h:form>
+        </div>
+    </div>
+
+</h:body>
+</html>
